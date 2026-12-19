@@ -28,17 +28,12 @@
         <p><strong>En vigueur depuis le 12 novembre 2026.</strong></p>
 
         <h2>Collecte et utilisation des informations</h2>
-        <p>L’Application collecte des informations lorsque vous la téléchargez et l’utilisez. Ces informations peuvent inclure :</p>
-        <ul>
-          <li>l’adresse IP de votre appareil ;</li>
-          <li>les pages de l’Application que vous consultez, la date et l’heure de la visite, ainsi que le temps passé sur ces pages ;</li>
-          <li>le temps passé dans l’Application ;</li>
-          <li>le système d’exploitation mobile que vous utilisez.</li>
-        </ul>
-        <p>Pour permettre l’utilisation de l’Application, le Prestataire de services peut également vous demander des informations personnelles identifiables, notamment votre adresse e-mail, votre identifiant de compte et votre nom d’affichage ou pseudonyme. Ces informations sont conservées et utilisées conformément à la présente politique. Carryall permet de créer un compte dans l’Application ou de se connecter avec Google ; les informations effectivement demandées et reçues dans chaque cas dépendent du parcours de connexion utilisé.</p>
+        <p>Le code de Carryall ne définit pas de collecte applicative dédiée de l’adresse IP, des écrans consultés, du temps d’utilisation ou du système d’exploitation. Les éventuelles données techniques journalisées par les SDK ou prestataires ne sont pas détaillées dans le code de l’application.</p>
+        <p>Si vous créez un compte, Supabase Auth traite les informations du compte, notamment son adresse e-mail et son identifiant. Carryall enregistre aussi la langue du compte dans ses métadonnées. Les sauvegardes de compte dans la base Supabase peuvent contenir vos voyages, leurs listes d’articles, notes et budgets. Dans les groupes partagés, l’application enregistre notamment les noms affichés des membres, leur avatar choisi, les voyages, listes et articles, dépenses, répartitions, remboursements et événements d’activité associés.</p>
+        <p>Sur Android, la connexion Google demande le périmètre « email »; Carryall reçoit un jeton d’identification Google (et peut recevoir un jeton d’accès) puis les transmet à Supabase Auth pour authentifier le compte. Le code natif ne demande pas de périmètre Google supplémentaire pour le profil ou les photos.</p>
 
         <h2>Cookies et technologies de suivi</h2>
-        <p>L’Application ou les SDK tiers qu’elle utilise peuvent recourir à des cookies, SDK, pixels et technologies similaires pour assurer des fonctions, réaliser des analyses ou fournir les services. Lorsque la loi l’exige, le Prestataire de services recueille votre consentement avant d’utiliser des technologies de suivi non essentielles.</p>
+        <p>Carryall intègre le SDK Google UMP pour mettre à jour les informations de consentement publicitaire, afficher le formulaire requis et proposer des options de confidentialité publicitaire. Le code ne permet pas de confirmer l’utilisation de cookies, pixels ou d’un outil général d’analyse. Le SDK AdMob n’est initialisé et les demandes d’annonces ne sont possibles que si le consentement autorise les annonces; les annonces sont désactivées pour les comptes Premium.</p>
 
         <h2>Vos droits</h2>
         <p>Vous pouvez demander l’accès à vos données personnelles détenues par le Prestataire de services, leur rectification ou leur suppression. Si un traitement repose sur votre consentement, vous pouvez également retirer celui-ci. Pour exercer vos droits, contactez <a href="mailto:037labs@gmail.com">037labs@gmail.com</a>.</p>
@@ -48,33 +43,39 @@
         <p>Le Prestataire de services peut utiliser les informations que vous fournissez pour vous communiquer des informations importantes et des avis obligatoires ainsi que, lorsque la loi l’autorise, des communications marketing.</p>
 
         <h2>Accès par des tiers</h2>
-        <p>Des données agrégées et anonymisées peuvent être transmises périodiquement à des services externes afin d’aider le Prestataire de services à améliorer l’Application et ses services. Le Prestataire de services peut partager vos informations avec des tiers dans les conditions décrites dans la présente politique.</p>
+        <p>Les données nécessaires aux fonctions choisies sont transmises aux services tiers décrits ci-dessous. Le code ne met pas en évidence de transmission périodique de données agrégées et anonymisées à des fins d’amélioration. Le Prestataire de services peut communiquer des informations à des tiers dans les conditions décrites dans la présente politique.</p>
         <p>Les services tiers utilisés par l’Application disposent de leurs propres politiques de confidentialité :</p>
         <ul>
+          <li>Supabase Auth et base de données : comptes, métadonnées de langue, sauvegardes de voyages et données des groupes partagés ;</li>
           <li><a href="https://www.google.com/policies/privacy/">Google Play Services</a> ;</li>
-          <li><a href="https://policies.google.com/technologies/partner-sites">AdMob</a>.</li>
+          <li>Google Sign-In via Supabase Auth et Google UMP ;</li>
+          <li><a href="https://policies.google.com/technologies/partner-sites">AdMob</a>, pour les annonces autorisées par le consentement ;</li>
+          <li>Geoapify et WeatherAPI, appelés par la fonction serveur Supabase pour la recherche de lieux et les prévisions ;</li>
+          <li>Open-Meteo, pour le géocodage de destinations et les informations de fuseau horaire ;</li>
+          <li>Frankfurter, pour les taux de change utilisés notamment dans les dépenses partagées ;</li>
+          <li>RevenueCat, pour les offres et le statut des achats Premium sur Android.</li>
         </ul>
+        <p>Pour la recherche de lieux, Carryall envoie à Geoapify le texte recherché et, si disponible, des coordonnées servant à rapprocher les résultats. Pour la météo, la fonction serveur transmet à WeatherAPI les coordonnées ou le lieu de destination reçus. Open-Meteo reçoit le nom de destination ou de pays utilisé pour le géocodage (et, pour certaines demandes de fuseau horaire, les coordonnées). Frankfurter reçoit les codes des devises à convertir et, pour certains calculs de dépenses, la date concernée; le code ne lui transmet pas le détail des achats ou des dépenses. Pour vérifier Premium, l’identifiant de compte Supabase est utilisé comme identifiant utilisateur auprès de RevenueCat.</p>
         <p>Le Prestataire de services peut communiquer les informations fournies par les utilisateurs ou collectées automatiquement lorsque la loi l’exige, lorsqu’il estime de bonne foi que la communication est nécessaire pour protéger ses droits ou la sécurité de personnes, enquêter sur une fraude ou répondre à une demande des autorités, ou à des prestataires de confiance qui agissent pour son compte, n’utilisent pas ces informations à leurs propres fins et respectent la présente politique.</p>
 
         <h2>Transferts internationaux de données</h2>
         <p>Le Prestataire de services ou ses prestataires tiers peuvent transférer des données personnelles vers des pays autres que votre pays de résidence, y compris hors de l’Espace économique européen (EEE). Lorsque la loi impose des garanties pour ces transferts, des mécanismes appropriés sont utilisés, tels que les clauses contractuelles types approuvées par la Commission européenne, une décision d’adéquation ou un autre mécanisme légalement reconnu, ou votre consentement lorsque celui-ci est requis et permis. Les lois sur la protection des données peuvent différer selon les pays ; les garanties et consentements requis par la loi applicable seront mis en œuvre.</p>
 
         <h2>Possibilité de refuser la collecte</h2>
-        <p>Vous pouvez empêcher toute collecte ultérieure depuis votre appareil en désinstallant l’Application. La désinstallation arrête la collecte depuis l’appareil, mais ne supprime pas automatiquement les informations déjà transmises au Prestataire de services ou à des tiers. Pour demander la suppression de données déjà collectées ou retirer votre consentement, écrivez à <a href="mailto:037labs@gmail.com">037labs@gmail.com</a>.</p>
+        <p>La désinstallation arrête les demandes ultérieures initiées par cette installation, mais ne supprime pas les informations déjà transmises au Prestataire de services ou à des tiers. Pour demander la suppression de données déjà transmises ou retirer un consentement publicitaire, écrivez à <a href="mailto:037labs@gmail.com">037labs@gmail.com</a>.</p>
 
         <h2>Conservation des données</h2>
-        <p>Le Prestataire de services conserve les données personnelles selon leur nécessité au regard des finalités annoncées :</p>
+        <p>Le code de l’application prévoit les durées de conservation spécifiques suivantes pour certaines données :</p>
         <ul>
-          <li>données fournies par l’utilisateur : pendant l’utilisation de l’Application, puis 12 mois supplémentaires, sauf si la loi impose une durée plus longue ;</li>
-          <li>données collectées automatiquement : jusqu’à 24 mois à compter de leur collecte, sauf durée plus longue nécessaire au respect de la loi ;</li>
-          <li>données agrégées et anonymisées : sans limite de durée, puisqu’elles ne permettent plus de vous identifier ;</li>
-          <li>données nécessaires au respect d’obligations légales : pendant la durée imposée par la loi applicable.</li>
+          <li>les codes d’invitation aux groupes cessent d’être valides après 7 jours; cette expiration ne supprime pas à elle seule l’enregistrement du code ;</li>
+          <li>les événements d’activité des listes partagées sont purgés après 7 jours par une tâche planifiée ;</li>
+          <li>les événements d’activité des dépenses et remboursements de groupe antérieurs à 30 jours sont purgés lors d’une écriture ultérieure d’activité dans le groupe.</li>
         </ul>
-        <p>Vous pouvez demander la suppression de vos données, sous réserve d’une obligation légale de conservation. Certaines données fournies peuvent être nécessaires au fonctionnement de l’Application. Pour demander leur suppression, contactez <a href="mailto:037labs@gmail.com">037labs@gmail.com</a>.</p>
+        <p>Le code ne définit pas de purge générale au bout de 12 ou 24 mois pour les comptes actifs, les sauvegardes de voyages ou les données courantes des groupes. Vous pouvez demander la suppression de vos données, sous réserve d’une obligation légale de conservation. Pour demander leur suppression, contactez <a href="mailto:037labs@gmail.com">037labs@gmail.com</a>.</p>
 
         <h2>Suppression des données et du compte</h2>
-        <p>Les données locales et le compte en ligne sont deux éléments distincts. Dans Carryall, l’option <strong>« Supprimer les données »</strong>, accessible depuis l’icône d’engrenage en haut de l’application, supprime les données locales de l’appareil mais pas le compte en ligne. Pour supprimer entièrement votre compte de la base de données, ouvrez la fenêtre du compte depuis votre image de profil, choisissez <strong>« Supprimer le compte »</strong> en bas de la fenêtre et confirmez. Vous pouvez aussi cocher <strong>« Supprimer aussi les données »</strong> pour effacer simultanément les données locales et quitter les groupes publics.</p>
-        <p>Si vous ne pouvez pas accéder à l’Application, vous pouvez demander la suppression de vos données ou de votre compte à <a href="mailto:037labs@gmail.com">037labs@gmail.com</a>. Après vérification de votre identité, les données personnelles seront supprimées des systèmes, sauf si leur conservation est nécessaire pour respecter la loi ou des intérêts commerciaux légitimes. Les demandes sont traitées dans les délais prescrits par la loi applicable.</p>
+        <p>Les données locales et le compte en ligne sont deux éléments distincts. Dans Carryall, l’option <strong>« Supprimer les données »</strong>, accessible depuis l’icône d’engrenage, supprime les données locales de l’appareil mais pas le compte en ligne. Pour supprimer le compte, ouvrez la fenêtre du compte depuis votre image de profil, choisissez <strong>« Supprimer le compte »</strong> et confirmez. Les groupes dont vous êtes propriétaire sont transférés à un autre membre; si aucun membre ne peut reprendre le groupe, celui-ci est supprimé. Vous êtes retiré des autres groupes. Vos données locales restent sur l’appareil, sauf si vous cochez l’option de suppression des données locales.</p>
+        <p>La suppression dans l’application supprime le compte Supabase et les données associées selon les règles de la base; elle ne résilie pas un abonnement Google Play, qui doit être annulé séparément dans Google Play. Si vous ne pouvez pas accéder à l’Application, contactez <a href="mailto:037labs@gmail.com">037labs@gmail.com</a>. Le code ne précise pas de délai général de traitement des demandes par e-mail ni de délai de purge des copies gérées par des prestataires.</p>
 
         <h2>Enfants</h2>
         <p>L’Application ne s’adresse pas aux enfants de moins de 16 ans, ni aux personnes n’ayant pas atteint un âge supérieur fixé par la loi applicable. Le Prestataire de services ne sollicite pas sciemment les données d’enfants et ne leur destine pas l’Application. Lorsqu’un consentement parental est exigé par la loi, l’Application ne doit pas être utilisée sans ce consentement.</p>
@@ -100,17 +101,12 @@
         <p><strong>Effective date: November 12, 2026.</strong></p>
 
         <h2>Information collection and use</h2>
-        <p>The Application collects information when you download and use it. This information may include:</p>
-        <ul>
-          <li>your device’s Internet Protocol address;</li>
-          <li>the pages of the Application you visit, the date and time of your visit, and the time spent on those pages;</li>
-          <li>the time spent using the Application; and</li>
-          <li>the mobile operating system you use.</li>
-        </ul>
-        <p>To provide the Application, the Service Provider may also ask you for personally identifiable information, including your email address, account ID, and display name or nickname. This information is retained and used as described in this policy. Carryall lets you create an account in the Application or sign in with Google; the information actually requested and received depends on the sign-in method you use.</p>
+        <p>Carryall’s code does not define dedicated in-app collection of your IP address, screens viewed, time spent using the app, or operating system. Any technical data logged by SDKs or service providers is not specified in the application code.</p>
+        <p>If you create an account, Supabase Auth processes account information, including its email address and identifier. Carryall also stores the account language in its metadata. Account backups in the Supabase database may contain your trips, their item lists, notes, and budgets. For shared groups, the app stores items such as member display names, selected avatars, trips, lists and items, expenses, shares, reimbursements, and related activity events.</p>
+        <p>On Android, Google sign-in requests the “email” scope; Carryall receives a Google ID token (and may receive an access token) and sends it to Supabase Auth to authenticate the account. The native code does not request additional Google scopes for profile or photos.</p>
 
         <h2>Cookies and tracking technologies</h2>
-        <p>The Application or its third-party SDKs may use cookies, SDKs, pixels, and similar technologies to support functionality, analytics, or service delivery. Where required by law, the Service Provider obtains your consent before using non-essential tracking technologies.</p>
+        <p>Carryall integrates the Google UMP SDK to update advertising-consent information, show a required form, and provide advertising privacy options. The code does not establish that the app uses cookies, pixels, or a general analytics tool. The AdMob SDK is initialized and ad requests are allowed only when consent permits ads; ads are disabled for Premium accounts.</p>
 
         <h2>Your rights</h2>
         <p>You may request access to, correction of, or deletion of your personal data held by the Service Provider. You may also withdraw consent where processing is based on consent. To exercise your rights, contact <a href="mailto:037labs@gmail.com">037labs@gmail.com</a>.</p>
@@ -120,33 +116,39 @@
         <p>The Service Provider may use information you provide to send important information and required notices and, where permitted by law, marketing communications.</p>
 
         <h2>Third-party access</h2>
-        <p>Aggregated and anonymized data may periodically be sent to external services to help the Service Provider improve the Application and its services. The Service Provider may share your information with third parties as described in this policy.</p>
+        <p>Data needed for the features you use is sent to the third-party services described below. The code does not show periodic transmission of aggregated and anonymized data for improvement. The Service Provider may disclose information to third parties as described in this policy.</p>
         <p>Third-party services used by the Application have their own privacy policies:</p>
         <ul>
+          <li>Supabase Auth and database: accounts, language metadata, trip backups, and shared-group data;</li>
           <li><a href="https://www.google.com/policies/privacy/">Google Play Services</a>; and</li>
-          <li><a href="https://policies.google.com/technologies/partner-sites">AdMob</a>.</li>
+          <li>Google Sign-In via Supabase Auth and Google UMP;</li>
+          <li><a href="https://policies.google.com/technologies/partner-sites">AdMob</a>, for ads permitted by consent;</li>
+          <li>Geoapify and WeatherAPI, called by the Supabase server function for place search and forecasts;</li>
+          <li>Open-Meteo, for destination geocoding and time-zone information;</li>
+          <li>Frankfurter, for exchange rates used, among other things, in shared expenses;</li>
+          <li>RevenueCat, for Premium offers and purchase status on Android.</li>
         </ul>
+        <p>For place searches, Carryall sends Geoapify the search text and, when available, coordinates used to bias results. For weather, the server function sends WeatherAPI the coordinates or destination it receives. Open-Meteo receives the destination or country name used for geocoding (and, for some time-zone requests, coordinates). Frankfurter receives the currency codes to convert and, for some expense calculations, the relevant date; the code does not send it expense or purchase details. To check Premium, the Supabase account identifier is used as the user identifier with RevenueCat.</p>
         <p>The Service Provider may disclose User-Provided and Automatically Collected Information when required by law; when it believes in good faith that disclosure is necessary to protect its rights or someone’s safety, investigate fraud, or respond to a government request; or to trusted service providers acting on its behalf that do not independently use the information and have agreed to follow this policy.</p>
 
         <h2>International data transfers</h2>
         <p>The Service Provider or its third-party providers may transfer personal data to countries outside your country of residence, including outside the European Economic Area (EEA). Where required by law, appropriate safeguards may include European Commission-approved Standard Contractual Clauses, adequacy decisions or other legally recognized transfer mechanisms, or your consent where required and legally permitted. Data protection laws may differ in other countries; the Service Provider will apply safeguards and obtain consent as required by applicable law.</p>
 
         <h2>Opt-out rights</h2>
-        <p>You can stop further collection from your device by uninstalling the Application. Uninstalling stops collection from your device but does not automatically delete information already sent to the Service Provider or third parties. To request deletion of data already collected or withdraw consent, contact <a href="mailto:037labs@gmail.com">037labs@gmail.com</a>.</p>
+        <p>Uninstalling stops subsequent requests initiated by that installation, but does not delete information already sent to the Service Provider or third parties. To request deletion of data already sent or withdraw advertising consent, contact <a href="mailto:037labs@gmail.com">037labs@gmail.com</a>.</p>
 
         <h2>Data retention</h2>
-        <p>The Service Provider retains personal data as necessary for the stated purposes:</p>
+        <p>The application code specifies the following retention periods for certain data:</p>
         <ul>
-          <li>User-Provided Data: for as long as you use the Application, plus 12 months, unless a longer period is required by law;</li>
-          <li>Automatically Collected Data: up to 24 months from collection, unless a longer period is required for legal compliance;</li>
-          <li>Aggregated and Anonymized Data: indefinitely, as it no longer identifies you; and</li>
-          <li>data required for legal compliance: for as long as required by applicable law.</li>
+          <li>group invitation codes stop being valid after 7 days; expiration does not by itself delete the code record;</li>
+          <li>shared-list activity events are purged after 7 days by a scheduled task;</li>
+          <li>group expense and reimbursement activity events older than 30 days are purged when a later activity write occurs in that group.</li>
         </ul>
-        <p>You may request deletion of your data, subject to any legal retention obligation. Some User-Provided Data may be needed for the Application to function. To request deletion, contact <a href="mailto:037labs@gmail.com">037labs@gmail.com</a>.</p>
+        <p>The code does not define a general purge after 12 or 24 months for active accounts, trip backups, or current group data. You may request deletion of your data, subject to any legal retention obligation. To request deletion, contact <a href="mailto:037labs@gmail.com">037labs@gmail.com</a>.</p>
 
         <h2>Data and account deletion</h2>
-        <p>Local app data and your online account are separate. In Carryall, <strong>“Delete data”</strong>, available from the gear icon at the top of the app, deletes data stored locally on the device but does not delete your online account. To permanently delete your account from the database, open the account window from your profile picture, choose <strong>“Delete account”</strong> at the bottom, and confirm. You may also select <strong>“Also delete data”</strong> to delete local data at the same time and leave your public groups.</p>
-        <p>If you cannot access the Application, you may request deletion of your data or account at <a href="mailto:037labs@gmail.com">037labs@gmail.com</a>. After verifying your identity, the Service Provider will delete your personal data from its systems, except where retention is required for legal compliance or legitimate business purposes. Requests are handled within the timeframes required by applicable law.</p>
+        <p>Local app data and your online account are separate. In Carryall, <strong>“Delete data”</strong>, available from the gear icon, deletes local data from the device but not the online account. To delete the account, open the account window from your profile picture, choose <strong>“Delete account”</strong>, and confirm. Groups you own are transferred to another member; if no member can take over, the group is deleted. You are removed from other groups. Your local data remains on the device unless you select the option to delete local data.</p>
+        <p>Deletion in the app deletes the Supabase account and associated data according to the database rules; it does not cancel a Google Play subscription, which must be cancelled separately in Google Play. If you cannot access the Application, contact <a href="mailto:037labs@gmail.com">037labs@gmail.com</a>. The code does not specify a general processing timeframe for email requests or a purge timeframe for copies managed by service providers.</p>
 
         <h2>Children</h2>
         <p>The Application is not intended for children under 16, or any higher age required by applicable law. The Service Provider does not knowingly solicit data from children or market the Application to them. Where parental or guardian consent is required by law, the Application is not intended for use without that consent.</p>
