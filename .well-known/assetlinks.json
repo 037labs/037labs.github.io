@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.labs037.carryall",
+      "sha256_cert_fingerprints": [
+        "2D:4D:D3:2C:A7:02:0A:C4:41:6F:02:1B:0E:C4:C8:D2:1D:83:86:4C:E2:F1:B7:66:64:9C:33:95:C3:B2:17:60"
+      ]
+    }
+  }
+]

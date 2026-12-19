@@ -9,9 +9,9 @@
     <style>
       :root {
         color-scheme: light;
-        font-family: system-ui, sans-serif;
-        background: #f2f6f4;
-        color: #203842;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #f6f7f4;
+        color: #17241f;
       }
 
       body {
@@ -26,9 +26,10 @@
       main {
         width: min(100%, 420px);
         padding: 32px;
-        border-radius: 28px;
+        border: 1px solid #e2e8e1;
+        border-radius: 10px;
         background: white;
-        box-shadow: 0 16px 48px #2038421a;
+        box-shadow: 0 16px 48px #17241f12;
         text-align: center;
       }
 
@@ -38,9 +39,9 @@
         height: 64px;
         margin: 0 auto 16px;
         place-items: center;
-        border-radius: 20px;
-        background: #dcebe6;
-        color: #044352;
+        border-radius: 14px;
+        background: #edf2e8;
+        color: #2e6750;
         font-size: 32px;
       }
 
@@ -58,16 +59,16 @@
         display: block;
         margin-top: 12px;
         padding: 14px 18px;
-        border-radius: 14px;
+        border-radius: 7px;
         color: white;
-        background: #044352;
+        background: #17241f;
         font-weight: 700;
         text-decoration: none;
       }
 
       a.secondary {
-        color: #044352;
-        background: #e7efec;
+        color: #2e6750;
+        background: #edf2e8;
       }
 
       [hidden] {
@@ -79,16 +80,20 @@
     <main>
       <div class="icon" aria-hidden="true">✈</div>
       <h1>Invitation Carryall</h1>
-      <p id="message">Ouverture du voyage dans Carryall…</p>
-      <a id="open-app" href="#">Ouvrir dans Carryall</a>
-      <a id="install-app" class="secondary" href="#">Installer sur Google Play</a>
+      <p id="message">Ouverture du groupe dans Carryall…</p>
+      <a id="open-app" href="#" hidden>Ouvrir ou réessayer dans Carryall</a>
+      <a id="install-app" class="secondary" href="#" hidden>Continuer sur Google Play</a>
       <p id="invalid-code" hidden>Ce lien d’invitation est invalide.</p>
     </main>
     <script>
-      const code = new URLSearchParams(window.location.search)
-        .get("code")
-        ?.trim()
-        .toUpperCase();
+      const currentUrl = new URL(window.location.href);
+      const pathSegments = currentUrl.pathname.split("/").filter(Boolean);
+      const inviteSegmentIndex = pathSegments.lastIndexOf("shared-invite");
+      const code = (
+        currentUrl.searchParams.get("code") ||
+        (inviteSegmentIndex >= 0 ? pathSegments[inviteSegmentIndex + 1] : "") ||
+        ""
+      ).trim().toUpperCase();
       const validCode = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{8}$/.test(code ?? "");
       const message = document.getElementById("message");
       const openApp = document.getElementById("open-app");
@@ -105,13 +110,15 @@
         storeUrl.searchParams.set("id", "com.labs037.carryall");
         storeUrl.searchParams.set("referrer", `invite_code=${code}`);
         const intentUrl =
-          `intent://shared-invite/${code}` +
+          `intent://shared-invite/${encodeURIComponent(code)}` +
           "#Intent;scheme=com.labs037.carryall;" +
           "package=com.labs037.carryall;" +
           `S.browser_fallback_url=${encodeURIComponent(storeUrl.toString())};end`;
 
         openApp.href = intentUrl;
+        openApp.hidden = false;
         installApp.href = storeUrl.toString();
+        installApp.hidden = false;
         window.location.replace(intentUrl);
       }
     </script>
