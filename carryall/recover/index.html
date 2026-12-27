@@ -59,7 +59,7 @@
 
       input {
         width: 100%;
-        padding: 13px 14px;
+        padding: 13px 52px 13px 14px;
         border: 1px solid #cbd9d5;
         border-radius: 12px;
         box-sizing: border-box;
@@ -69,6 +69,46 @@
       input:focus {
         border-color: #087c70;
         outline: 3px solid #087c702b;
+      }
+
+      .password-field {
+        position: relative;
+      }
+
+      .password-visibility-toggle {
+        position: absolute;
+        top: 50%;
+        right: 8px;
+        display: grid;
+        width: 36px;
+        height: 36px;
+        margin-top: 0;
+        padding: 8px;
+        transform: translateY(-50%);
+        place-items: center;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: #52666b;
+        cursor: pointer;
+      }
+
+      .password-visibility-toggle:hover {
+        background: #f2f6f4;
+      }
+
+      .password-visibility-toggle svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.8;
+      }
+
+      .error {
+        color: #b42318;
       }
 
       button {
@@ -89,6 +129,11 @@
         opacity: .7;
       }
 
+      .password-visibility-toggle:disabled {
+        cursor: pointer;
+        opacity: 1;
+      }
+
       a {
         display: inline-block;
         margin-top: 20px;
@@ -106,12 +151,28 @@
       <div class="brand">CARRYALL</div>
       <h1 id="title">Réinitialiser votre mot de passe</h1>
       <p id="status" role="status" aria-live="polite">Vérification du lien sécurisé…</p>
-      <form id="password-form" hidden>
+      <form id="password-form" novalidate hidden>
         <label for="password" id="password-label">Nouveau mot de passe (8 caractères minimum)</label>
-        <input id="password" type="password" autocomplete="new-password" minlength="8" required>
+        <div class="password-field">
+          <input id="password" type="password" autocomplete="new-password" minlength="8" required>
+          <button class="password-visibility-toggle" type="button" data-password-toggle="password" aria-label="Afficher le mot de passe" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
         <label for="confirm-password" id="confirm-label">Confirmer le nouveau mot de passe</label>
-        <input id="confirm-password" type="password" autocomplete="new-password" minlength="8" required>
-        <p id="error" role="alert" hidden></p>
+        <div class="password-field">
+          <input id="confirm-password" type="password" autocomplete="new-password" minlength="8" required>
+          <button class="password-visibility-toggle" type="button" data-password-toggle="confirm-password" aria-label="Afficher le mot de passe" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
         <button id="submit" type="submit">Enregistrer le mot de passe</button>
       </form>
       <a id="home-link" href="https://037labs.com/">Retour au site 037 Labs</a>

@@ -18,6 +18,8 @@
         'Le mot de passe n’a pas pu être modifié. Vérifiez votre connexion ou demandez un nouveau lien.',
       success: 'Votre mot de passe Carryall a été modifié. Vous pouvez vous connecter dans l’application.',
       home: 'Retour au site 037 Labs',
+      showPassword: 'Afficher le mot de passe',
+      hidePassword: 'Masquer le mot de passe',
     },
     en: {
       title: 'Reset your password',
@@ -34,6 +36,8 @@
         'The password could not be changed. Check your connection or request a new link.',
       success: 'Your Carryall password has been updated. You can sign in in the app.',
       home: 'Back to 037 Labs',
+      showPassword: 'Show password',
+      hidePassword: 'Hide password',
     },
     de: {
       title: 'Passwort zurücksetzen',
@@ -50,6 +54,8 @@
         'Das Passwort konnte nicht geändert werden. Prüfe die Verbindung oder fordere einen neuen Link an.',
       success: 'Dein Carryall-Passwort wurde geändert. Du kannst dich in der App anmelden.',
       home: 'Zurück zu 037 Labs',
+      showPassword: 'Passwort anzeigen',
+      hidePassword: 'Passwort verbergen',
     },
     es: {
       title: 'Restablecer contraseña',
@@ -66,6 +72,8 @@
         'No se pudo cambiar la contraseña. Comprueba la conexión o solicita un enlace nuevo.',
       success: 'Se ha actualizado tu contraseña de Carryall. Ya puedes iniciar sesión en la aplicación.',
       home: 'Volver a 037 Labs',
+      showPassword: 'Mostrar contraseña',
+      hidePassword: 'Ocultar contraseña',
     },
     it: {
       title: 'Reimposta la password',
@@ -82,6 +90,8 @@
         'Impossibile cambiare la password. Controlla la connessione o richiedi un nuovo link.',
       success: 'La password Carryall è stata aggiornata. Ora puoi accedere dall’app.',
       home: 'Torna a 037 Labs',
+      showPassword: 'Mostra password',
+      hidePassword: 'Nascondi password',
     },
     ja: {
       title: 'パスワードを再設定',
@@ -96,6 +106,8 @@
       failed: 'パスワードを変更できませんでした。接続を確認するか、新しいリンクをリクエストしてください。',
       success: 'Carryall のパスワードを変更しました。アプリからログインできます。',
       home: '037 Labs に戻る',
+      showPassword: 'パスワードを表示',
+      hidePassword: 'パスワードを隠す',
     },
     pt: {
       title: 'Redefinir senha',
@@ -112,6 +124,8 @@
         'Não foi possível alterar a senha. Verifique a conexão ou solicite um novo link.',
       success: 'Sua senha Carryall foi atualizada. Você pode entrar pelo aplicativo.',
       home: 'Voltar para 037 Labs',
+      showPassword: 'Mostrar senha',
+      hidePassword: 'Ocultar senha',
     },
     zh: {
       title: '重置密码',
@@ -126,6 +140,8 @@
       failed: '无法更改密码。请检查网络连接或重新申请链接。',
       success: 'Carryall 密码已更新。现在可以在应用中登录。',
       home: '返回 037 Labs',
+      showPassword: '显示密码',
+      hidePassword: '隐藏密码',
     },
   };
   const language = (navigator.language || 'fr').slice(0, 2).toLowerCase();
@@ -136,6 +152,9 @@
   const confirmInput = document.getElementById('confirm-password');
   const error = document.getElementById('error');
   const submit = document.getElementById('submit');
+  const visibilityToggles = document.querySelectorAll(
+    '[data-password-toggle]',
+  );
   let accessToken;
 
   document.documentElement.lang = messages[language] ? language : 'fr';
@@ -144,6 +163,19 @@
   document.getElementById('confirm-label').textContent = copy.confirm;
   document.getElementById('submit').textContent = copy.save;
   document.getElementById('home-link').textContent = copy.home;
+  visibilityToggles.forEach((toggle) => {
+    toggle.setAttribute('aria-label', copy.showPassword);
+    toggle.addEventListener('click', () => {
+      const input = document.getElementById(toggle.dataset.passwordToggle);
+      const isVisible = input.type === 'password';
+      input.type = isVisible ? 'text' : 'password';
+      toggle.setAttribute(
+        'aria-label',
+        isVisible ? copy.hidePassword : copy.showPassword,
+      );
+      toggle.setAttribute('aria-pressed', String(isVisible));
+    });
+  });
   status.textContent = copy.checking;
 
   const parameters = new URLSearchParams(window.location.search);
@@ -153,6 +185,7 @@
 
   const showInvalidLink = () => {
     status.textContent = copy.invalid;
+    status.classList.add('error');
     form.hidden = true;
   };
 
@@ -178,25 +211,45 @@
         return;
       }
       accessToken = result.access_token;
+      status.classList.remove('error');
       status.textContent = copy.choose;
       form.hidden = false;
       passwordInput.focus();
     } catch {
+      status.classList.add('error');
       status.textContent = copy.failed;
     }
   }
+
+  const showFormError = (message) => {
+    error.textContent = message;
+    error.hidden = false;
+  };
+
+  const showSuccess = () => {
+    accessToken = undefined;
+    passwordInput.value = '';
+    confirmInput.value = '';
+    form.hidden = true;
+    status.classList.remove('error');
+    status.textContent = copy.success;
+  };
+
+  [passwordInput, confirmInput].forEach((input) => {
+    input.addEventListener('input', () => {
+      error.hidden = true;
+    });
+  });
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     error.hidden = true;
     if (passwordInput.value.length < 8) {
-      error.textContent = copy.weak;
-      error.hidden = false;
+      showFormError(copy.weak);
       return;
     }
     if (passwordInput.value !== confirmInput.value) {
-      error.textContent = copy.mismatch;
-      error.hidden = false;
+      showFormError(copy.mismatch);
       return;
     }
     if (!accessToken) {
@@ -217,19 +270,25 @@
         referrerPolicy: 'no-referrer',
       });
       if (!response.ok) {
-        error.textContent = copy.failed;
-        error.hidden = false;
+        let result;
+        try {
+          result = await response.json();
+        } catch {
+          showFormError(copy.failed);
+          submit.disabled = false;
+          return;
+        }
+        if (result.code === 'same_password') {
+          showSuccess();
+          return;
+        }
+        showFormError(copy.failed);
         submit.disabled = false;
         return;
       }
-      accessToken = undefined;
-      passwordInput.value = '';
-      confirmInput.value = '';
-      form.hidden = true;
-      status.textContent = copy.success;
+      showSuccess();
     } catch {
-      error.textContent = copy.failed;
-      error.hidden = false;
+      showFormError(copy.failed);
       submit.disabled = false;
     }
   });

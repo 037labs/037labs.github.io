@@ -6,7 +6,7 @@ window.APP_CATALOG = [
     descriptionEn: "Organize your trips, prepare your luggage, and track your budget.",
     platform: "Android",
     icon: "assets/apps/carryall_icon.png",
-    playStoreUrl: "",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.labs037.carryall",
     accountDeletion: true
   },
   {
