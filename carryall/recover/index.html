@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta name="theme-color" content="#044352">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://upbbtfbjpvicyszqqjqx.supabase.co; base-uri 'none'; form-action 'self'; img-src 'self' data:">
+    <title>Réinitialiser votre mot de passe Carryall</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: system-ui, sans-serif;
+        background: #f2f6f4;
+        color: #203842;
+      }
+
+      body {
+        display: grid;
+        min-height: 100vh;
+        margin: 0;
+        place-items: center;
+        padding: 24px;
+        box-sizing: border-box;
+      }
+
+      main {
+        width: min(100%, 440px);
+        padding: 32px;
+        border-radius: 28px;
+        background: white;
+        box-shadow: 0 16px 48px #2038421a;
+        box-sizing: border-box;
+      }
+
+      .brand {
+        margin-bottom: 20px;
+        color: #087c70;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 2px;
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: 24px;
+      }
+
+      p {
+        line-height: 1.55;
+      }
+
+      label {
+        display: block;
+        margin: 18px 0 7px;
+        font-weight: 650;
+      }
+
+      input {
+        width: 100%;
+        padding: 13px 14px;
+        border: 1px solid #cbd9d5;
+        border-radius: 12px;
+        box-sizing: border-box;
+        font: inherit;
+      }
+
+      input:focus {
+        border-color: #087c70;
+        outline: 3px solid #087c702b;
+      }
+
+      button {
+        width: 100%;
+        margin-top: 24px;
+        padding: 14px 18px;
+        border: 0;
+        border-radius: 14px;
+        background: #087c70;
+        color: white;
+        font: inherit;
+        font-weight: 750;
+        cursor: pointer;
+      }
+
+      button:disabled {
+        cursor: wait;
+        opacity: .7;
+      }
+
+      a {
+        display: inline-block;
+        margin-top: 20px;
+        color: #087c70;
+        font-weight: 650;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand">CARRYALL</div>
+      <h1 id="title">Réinitialiser votre mot de passe</h1>
+      <p id="status" role="status" aria-live="polite">Vérification du lien sécurisé…</p>
+      <form id="password-form" hidden>
+        <label for="password" id="password-label">Nouveau mot de passe (8 caractères minimum)</label>
+        <input id="password" type="password" autocomplete="new-password" minlength="8" required>
+        <label for="confirm-password" id="confirm-label">Confirmer le nouveau mot de passe</label>
+        <input id="confirm-password" type="password" autocomplete="new-password" minlength="8" required>
+        <p id="error" role="alert" hidden></p>
+        <button id="submit" type="submit">Enregistrer le mot de passe</button>
+      </form>
+      <a id="home-link" href="https://037labs.com/">Retour au site 037 Labs</a>
+    </main>
+    <script src="recovery.js" defer></script>
+  </body>
+</html>
