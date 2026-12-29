@@ -5,6 +5,7 @@
   const messages = {
     fr: {
       title: 'Réinitialiser votre mot de passe',
+      successTitle: 'Mot de passe enregistré',
       checking: 'Vérification du lien sécurisé…',
       choose: 'Choisissez un nouveau mot de passe pour votre compte Carryall.',
       invalid:
@@ -16,13 +17,15 @@
       weak: 'Choisissez un mot de passe d’au moins 8 caractères.',
       failed:
         'Le mot de passe n’a pas pu être modifié. Vérifiez votre connexion ou demandez un nouveau lien.',
-      success: 'Votre mot de passe Carryall a été modifié. Vous pouvez vous connecter dans l’application.',
+      success:
+        'Vous pouvez maintenant vous connecter dans Carryall avec ce mot de passe.',
       home: 'Retour au site 037 Labs',
       showPassword: 'Afficher le mot de passe',
       hidePassword: 'Masquer le mot de passe',
     },
     en: {
       title: 'Reset your password',
+      successTitle: 'Password saved',
       checking: 'Verifying your secure link…',
       choose: 'Choose a new password for your Carryall account.',
       invalid:
@@ -34,13 +37,14 @@
       weak: 'Choose a password with at least 8 characters.',
       failed:
         'The password could not be changed. Check your connection or request a new link.',
-      success: 'Your Carryall password has been updated. You can sign in in the app.',
+      success: 'You can now sign in to Carryall with this password.',
       home: 'Back to 037 Labs',
       showPassword: 'Show password',
       hidePassword: 'Hide password',
     },
     de: {
       title: 'Passwort zurücksetzen',
+      successTitle: 'Passwort gespeichert',
       checking: 'Sicherer Link wird überprüft…',
       choose: 'Wähle ein neues Passwort für dein Carryall-Konto.',
       invalid:
@@ -52,13 +56,14 @@
       weak: 'Wähle ein Passwort mit mindestens 8 Zeichen.',
       failed:
         'Das Passwort konnte nicht geändert werden. Prüfe die Verbindung oder fordere einen neuen Link an.',
-      success: 'Dein Carryall-Passwort wurde geändert. Du kannst dich in der App anmelden.',
+      success: 'Du kannst dich jetzt mit diesem Passwort bei Carryall anmelden.',
       home: 'Zurück zu 037 Labs',
       showPassword: 'Passwort anzeigen',
       hidePassword: 'Passwort verbergen',
     },
     es: {
       title: 'Restablecer contraseña',
+      successTitle: 'Contraseña guardada',
       checking: 'Verificando el enlace seguro…',
       choose: 'Elige una nueva contraseña para tu cuenta Carryall.',
       invalid:
@@ -70,13 +75,14 @@
       weak: 'Elige una contraseña de al menos 8 caracteres.',
       failed:
         'No se pudo cambiar la contraseña. Comprueba la conexión o solicita un enlace nuevo.',
-      success: 'Se ha actualizado tu contraseña de Carryall. Ya puedes iniciar sesión en la aplicación.',
+      success: 'Ya puedes iniciar sesión en Carryall con esta contraseña.',
       home: 'Volver a 037 Labs',
       showPassword: 'Mostrar contraseña',
       hidePassword: 'Ocultar contraseña',
     },
     it: {
       title: 'Reimposta la password',
+      successTitle: 'Password salvata',
       checking: 'Verifica del link sicuro…',
       choose: 'Scegli una nuova password per il tuo account Carryall.',
       invalid:
@@ -88,13 +94,14 @@
       weak: 'Scegli una password di almeno 8 caratteri.',
       failed:
         'Impossibile cambiare la password. Controlla la connessione o richiedi un nuovo link.',
-      success: 'La password Carryall è stata aggiornata. Ora puoi accedere dall’app.',
+      success: 'Ora puoi accedere a Carryall con questa password.',
       home: 'Torna a 037 Labs',
       showPassword: 'Mostra password',
       hidePassword: 'Nascondi password',
     },
     ja: {
       title: 'パスワードを再設定',
+      successTitle: 'パスワードを保存しました',
       checking: '安全なリンクを確認しています…',
       choose: 'Carryall アカウントの新しいパスワードを設定してください。',
       invalid: 'リンクが無効か期限切れです。Carryall から新しいリンクをリクエストしてください。',
@@ -104,13 +111,14 @@
       mismatch: '2つのパスワードが一致しません。',
       weak: '8文字以上のパスワードを設定してください。',
       failed: 'パスワードを変更できませんでした。接続を確認するか、新しいリンクをリクエストしてください。',
-      success: 'Carryall のパスワードを変更しました。アプリからログインできます。',
+      success: 'このパスワードで Carryall にログインできます。',
       home: '037 Labs に戻る',
       showPassword: 'パスワードを表示',
       hidePassword: 'パスワードを隠す',
     },
     pt: {
       title: 'Redefinir senha',
+      successTitle: 'Senha salva',
       checking: 'Verificando o link seguro…',
       choose: 'Escolha uma nova senha para sua conta Carryall.',
       invalid:
@@ -122,13 +130,14 @@
       weak: 'Escolha uma senha com pelo menos 8 caracteres.',
       failed:
         'Não foi possível alterar a senha. Verifique a conexão ou solicite um novo link.',
-      success: 'Sua senha Carryall foi atualizada. Você pode entrar pelo aplicativo.',
+      success: 'Agora você pode entrar no Carryall com esta senha.',
       home: 'Voltar para 037 Labs',
       showPassword: 'Mostrar senha',
       hidePassword: 'Ocultar senha',
     },
     zh: {
       title: '重置密码',
+      successTitle: '密码已保存',
       checking: '正在验证安全链接…',
       choose: '请为 Carryall 账户设置新密码。',
       invalid: '此恢复链接无效或已过期。请在 Carryall 中重新申请。',
@@ -138,7 +147,7 @@
       mismatch: '两次输入的密码不一致。',
       weak: '请设置至少 8 个字符的密码。',
       failed: '无法更改密码。请检查网络连接或重新申请链接。',
-      success: 'Carryall 密码已更新。现在可以在应用中登录。',
+      success: '现在可以使用此密码登录 Carryall。',
       home: '返回 037 Labs',
       showPassword: '显示密码',
       hidePassword: '隐藏密码',
@@ -147,6 +156,8 @@
   const language = (navigator.language || 'fr').slice(0, 2).toLowerCase();
   const copy = messages[language] || messages.fr;
   const status = document.getElementById('status');
+  const title = document.getElementById('title');
+  const successMark = document.getElementById('success-mark');
   const form = document.getElementById('password-form');
   const passwordInput = document.getElementById('password');
   const confirmInput = document.getElementById('confirm-password');
@@ -158,7 +169,7 @@
   let accessToken;
 
   document.documentElement.lang = messages[language] ? language : 'fr';
-  document.getElementById('title').textContent = copy.title;
+  title.textContent = copy.title;
   document.getElementById('password-label').textContent = copy.password;
   document.getElementById('confirm-label').textContent = copy.confirm;
   document.getElementById('submit').textContent = copy.save;
@@ -184,6 +195,7 @@
   window.history.replaceState(null, '', window.location.pathname);
 
   const showInvalidLink = () => {
+    status.classList.remove('success');
     status.textContent = copy.invalid;
     status.classList.add('error');
     form.hidden = true;
@@ -211,11 +223,12 @@
         return;
       }
       accessToken = result.access_token;
-      status.classList.remove('error');
+      status.classList.remove('error', 'success');
       status.textContent = copy.choose;
       form.hidden = false;
       passwordInput.focus();
     } catch {
+      status.classList.remove('success');
       status.classList.add('error');
       status.textContent = copy.failed;
     }
@@ -231,7 +244,10 @@
     passwordInput.value = '';
     confirmInput.value = '';
     form.hidden = true;
+    successMark.hidden = false;
+    title.textContent = copy.successTitle;
     status.classList.remove('error');
+    status.classList.add('success');
     status.textContent = copy.success;
   };
 
@@ -278,7 +294,35 @@
           submit.disabled = false;
           return;
         }
-        if (result.code === 'same_password') {
+        const code = [
+          result.code,
+          result.error_code,
+          result.error?.code,
+        ]
+          .filter((value) => typeof value === 'string')
+          .join(' ')
+          .toLowerCase();
+        const message = [
+          result.message,
+          result.msg,
+          result.error_description,
+          result.error?.message,
+        ]
+          .filter((value) => typeof value === 'string')
+          .join(' ')
+          .toLowerCase();
+        const samePassword =
+          /\b(?:same_password|password_reused)\b/.test(code) ||
+          /\b(?:password|credential)\b.{0,100}\b(?:same as|identical to|matches|has already been used)\b.{0,100}\b(?:current|old|previous|existing)?\s*(?:password|credential)?\b/.test(
+            message,
+          ) ||
+          /\b(?:same as|identical to|matches)\b.{0,100}\b(?:current|old|previous|existing)\s+(?:password|credential)\b/.test(
+            message,
+          ) ||
+          /\b(?:new\s+)?password\b.{0,100}\b(?:must|should|needs to)\s+be different from\b.{0,100}\b(?:current|old|previous|existing)\s+password\b/.test(
+            message,
+          );
+        if (samePassword) {
           showSuccess();
           return;
         }
