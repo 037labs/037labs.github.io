@@ -20,6 +20,8 @@
       success:
         'Vous pouvez maintenant vous connecter dans Carryall avec ce mot de passe.',
       home: 'Retour au site 037 Labs',
+      openApp: 'Ouvrir Carryall',
+      playStore: 'Télécharger Carryall sur Google Play',
       showPassword: 'Afficher le mot de passe',
       hidePassword: 'Masquer le mot de passe',
     },
@@ -39,6 +41,8 @@
         'The password could not be changed. Check your connection or request a new link.',
       success: 'You can now sign in to Carryall with this password.',
       home: 'Back to 037 Labs',
+      openApp: 'Open Carryall',
+      playStore: 'Get Carryall on Google Play',
       showPassword: 'Show password',
       hidePassword: 'Hide password',
     },
@@ -58,6 +62,8 @@
         'Das Passwort konnte nicht geändert werden. Prüfe die Verbindung oder fordere einen neuen Link an.',
       success: 'Du kannst dich jetzt mit diesem Passwort bei Carryall anmelden.',
       home: 'Zurück zu 037 Labs',
+      openApp: 'Carryall öffnen',
+      playStore: 'Carryall bei Google Play herunterladen',
       showPassword: 'Passwort anzeigen',
       hidePassword: 'Passwort verbergen',
     },
@@ -77,6 +83,8 @@
         'No se pudo cambiar la contraseña. Comprueba la conexión o solicita un enlace nuevo.',
       success: 'Ya puedes iniciar sesión en Carryall con esta contraseña.',
       home: 'Volver a 037 Labs',
+      openApp: 'Abrir Carryall',
+      playStore: 'Descargar Carryall en Google Play',
       showPassword: 'Mostrar contraseña',
       hidePassword: 'Ocultar contraseña',
     },
@@ -96,6 +104,8 @@
         'Impossibile cambiare la password. Controlla la connessione o richiedi un nuovo link.',
       success: 'Ora puoi accedere a Carryall con questa password.',
       home: 'Torna a 037 Labs',
+      openApp: 'Apri Carryall',
+      playStore: 'Scarica Carryall su Google Play',
       showPassword: 'Mostra password',
       hidePassword: 'Nascondi password',
     },
@@ -113,6 +123,8 @@
       failed: 'パスワードを変更できませんでした。接続を確認するか、新しいリンクをリクエストしてください。',
       success: 'このパスワードで Carryall にログインできます。',
       home: '037 Labs に戻る',
+      openApp: 'Carryall を開く',
+      playStore: 'Google Play から Carryall をダウンロード',
       showPassword: 'パスワードを表示',
       hidePassword: 'パスワードを隠す',
     },
@@ -132,6 +144,8 @@
         'Não foi possível alterar a senha. Verifique a conexão ou solicite um novo link.',
       success: 'Agora você pode entrar no Carryall com esta senha.',
       home: 'Voltar para 037 Labs',
+      openApp: 'Abrir Carryall',
+      playStore: 'Baixar Carryall no Google Play',
       showPassword: 'Mostrar senha',
       hidePassword: 'Ocultar senha',
     },
@@ -149,6 +163,8 @@
       failed: '无法更改密码。请检查网络连接或重新申请链接。',
       success: '现在可以使用此密码登录 Carryall。',
       home: '返回 037 Labs',
+      openApp: '打开 Carryall',
+      playStore: '从 Google Play 下载 Carryall',
       showPassword: '显示密码',
       hidePassword: '隐藏密码',
     },
@@ -163,17 +179,29 @@
   const confirmInput = document.getElementById('confirm-password');
   const error = document.getElementById('error');
   const submit = document.getElementById('submit');
+  const appLink = document.getElementById('app-link');
+  const storeLink = document.getElementById('store-link');
   const visibilityToggles = document.querySelectorAll(
     '[data-password-toggle]',
   );
   let accessToken;
 
+  const playStoreUrl =
+    'https://play.google.com/store/apps/details?id=com.labs037.carryall';
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  appLink.href = isAndroid
+    ? `intent://open#Intent;scheme=carryall;package=com.labs037.carryall;S.browser_fallback_url=${encodeURIComponent(playStoreUrl)};end`
+    : 'carryall://open';
   document.documentElement.lang = messages[language] ? language : 'fr';
   title.textContent = copy.title;
   document.getElementById('password-label').textContent = copy.password;
   document.getElementById('confirm-label').textContent = copy.confirm;
   document.getElementById('submit').textContent = copy.save;
   document.getElementById('home-link').textContent = copy.home;
+  appLink.textContent = copy.openApp;
+  storeLink.href = playStoreUrl;
+  storeLink.textContent = copy.playStore;
+  storeLink.hidden = !isAndroid;
   visibilityToggles.forEach((toggle) => {
     toggle.setAttribute('aria-label', copy.showPassword);
     toggle.addEventListener('click', () => {
@@ -245,6 +273,8 @@
     confirmInput.value = '';
     form.hidden = true;
     successMark.hidden = false;
+    appLink.hidden = false;
+    storeLink.hidden = !isAndroid;
     title.textContent = copy.successTitle;
     status.classList.remove('error');
     status.classList.add('success');

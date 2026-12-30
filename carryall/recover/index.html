@@ -226,6 +226,25 @@
         opacity: .7;
       }
 
+      .app-link {
+        display: block;
+        margin-top: 12px;
+        padding: 14px 18px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #087c70, #08675f);
+        box-shadow: 0 8px 18px #087c702b;
+        color: #fff;
+        font-weight: 750;
+        text-align: center;
+        text-decoration: none;
+      }
+
+      .store-link {
+        display: block;
+        margin-top: 12px;
+        text-align: center;
+      }
+
       .password-visibility-toggle:disabled {
         cursor: pointer;
         opacity: 1;
@@ -293,8 +312,10 @@
         <p id="error" class="error" role="alert" hidden></p>
         <button id="submit" class="submit-button" type="submit">Enregistrer le mot de passe</button>
       </form>
+      <a id="app-link" class="app-link" href="carryall://open" hidden>Ouvrir Carryall</a>
+      <a id="store-link" class="store-link" href="https://play.google.com/store/apps/details?id=com.labs037.carryall" hidden>Télécharger Carryall sur Google Play</a>
       <a id="home-link" href="https://037labs.com/">Retour au site 037 Labs</a>
     </main>
-    <script src="recovery.js?v=2" defer></script>
+    <script src="recovery.js?v=3" defer></script>
   </body>
 </html>
