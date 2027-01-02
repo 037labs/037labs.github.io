@@ -192,6 +192,33 @@
   appLink.href = isAndroid
     ? `intent://open#Intent;scheme=carryall;package=com.labs037.carryall;S.browser_fallback_url=${encodeURIComponent(playStoreUrl)};end`
     : 'carryall://open';
+  appLink.addEventListener('click', (event) => {
+    if (isAndroid) return;
+    event.preventDefault();
+    let fallbackTimer;
+    const cleanup = () => {
+      window.clearTimeout(fallbackTimer);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('pagehide', cleanup);
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') cleanup();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('pagehide', cleanup, { once: true });
+    fallbackTimer = window.setTimeout(() => {
+      if (document.visibilityState !== 'hidden') {
+        cleanup();
+        window.location.assign(playStoreUrl);
+      }
+    }, 2500);
+    try {
+      window.location.assign(appLink.href);
+    } catch {
+      cleanup();
+      window.location.assign(playStoreUrl);
+    }
+  });
   document.documentElement.lang = messages[language] ? language : 'fr';
   title.textContent = copy.title;
   document.getElementById('password-label').textContent = copy.password;
